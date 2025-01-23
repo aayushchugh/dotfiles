@@ -13,7 +13,7 @@ config.line_height = 1.3
 local theme = require("themes/oxocarbon/main")
 config.colors = theme.colors()
 config.macos_window_background_blur = 25
-config.window_background_opacity = 0.9
+config.window_background_opacity = 0.8
 
 config.enable_tab_bar = false
 config.enable_wayland = false
