@@ -1,0 +1,7 @@
+.DS_Store
+*.log
+*.local
+
+# pgcli writes its log and query history next to its config
+.config/pgcli/*
+!.config/pgcli/config
