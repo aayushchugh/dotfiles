@@ -2,7 +2,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 # Choose which palette to use
-palette = "oxocarbon"
+palette = "catppuccin_mocha"
 
 format = """
 $username\
@@ -27,15 +27,15 @@ $time\n  \
 [󱞪](fg:iris) \
 """
 
-# Oxocarbon-inspired palette
-[palettes.oxocarbon]
-overlay = '#262626'
-love = '#fa4d56'
-gold = '#d2a106'
-rose = '#ff7eb6'
-pine = '#78a9ff'
-foam = '#08bdba'
-iris = '#be95ff'
+# Catppuccin Mocha accents on a neutral grey, to match Ghostty
+[palettes.catppuccin_mocha]
+overlay = '#333333'
+love = '#f38ba8'
+gold = '#f9e2af'
+rose = '#f5c2e7'
+pine = '#89b4fa'
+foam = '#94e2d5'
+iris = '#cba6f7'
 
 [directory]
 format = "[](fg:overlay)[ $path ]($style)[](fg:overlay) "
@@ -67,7 +67,7 @@ untracked = '[?\($count\)](bg:overlay fg:gold)'
 stashed = '[\$](bg:overlay fg:iris)'
 modified = '[!\($count\)](bg:overlay fg:gold)'
 renamed = '[»\($count\)](bg:overlay fg:iris)'
-deleted = '[✘\($count\)](style)'
+deleted = '[✘\($count\)](bg:overlay fg:love)'
 staged = '[++\($count\)](bg:overlay fg:gold)'
 ahead = '[⇡\(${count}\)](bg:overlay fg:foam)'
 diverged = '⇕[\[](bg:overlay fg:iris)[⇡\(${ahead_count}\)](bg:overlay fg:foam)[⇣\(${behind_count}\)](bg:overlay fg:rose)[\]](bg:overlay fg:iris)'

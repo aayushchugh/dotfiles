@@ -1,0 +1,10 @@
+# History stays on this Mac: no account, no sync
+auto_sync = false
+update_check = false
+
+# Enter puts the command on the prompt so you can check it; press Enter again to run
+enter_accept = false
+
+style = "compact"
+inline_height = 20
+show_preview = true

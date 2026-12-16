@@ -1,0 +1,31 @@
+#!/bin/bash
+# Pick a git project and jump to its tmux session, creating it if needed.
+# Usage: tmux-sessionizer [folder]
+root="$HOME/Developer"
+
+projects() {
+  { fd --hidden --no-ignore --max-depth 4 --exclude node_modules --glob .git "$root"
+    fd --hidden --no-ignore --max-depth 2 --min-depth 2 --glob .git "$HOME"
+  } 2>/dev/null | sed -E 's|/\.git/?$||' | sort -u | sed "s|^$HOME/||"
+}
+
+if [ $# -gt 0 ]; then
+  dir=$(cd "$1" 2>/dev/null && pwd) || { echo "No such folder: $1" >&2; exit 1; }
+else
+  pick=$(projects | fzf --height=100% --prompt='project > ' \
+    --preview "git -C \"$HOME\"/{} -c color.status=always status -sb; echo; git -C \"$HOME\"/{} log --oneline --color=always -15") || exit 0
+  dir="$HOME/$pick"
+fi
+
+# tmux does not allow dots or colons in session names
+name=$(basename "$dir" | tr '.: ' '___')
+
+if ! tmux has-session -t "=$name" 2>/dev/null; then
+  tmux new-session -d -s "$name" -c "$dir" -n nvim
+  tmux send-keys -t "=$name:nvim" nvim Enter
+  tmux new-window -d -t "=$name:" -c "$dir" -n claude
+  tmux send-keys -t "=$name:claude" claude Enter
+  tmux new-window -d -t "=$name:" -c "$dir" -n shell
+fi
+
+if [ -n "$TMUX" ]; then tmux switch-client -t "=$name"; else tmux attach-session -t "=$name"; fi

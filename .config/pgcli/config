@@ -1,0 +1,8 @@
+# Only what differs from pgcli's defaults
+[main]
+less_chatty = True
+syntax_style = one-dark
+table_format = psql
+# Ask before showing more rows than this
+row_limit = 1000
+wider_completion_menu = True

@@ -1,10 +1,20 @@
+# Colours: Catppuccin Mocha's text colours on a neutral charcoal, like macOS Terminal in dark mode
+theme = Catppuccin Mocha
+background = #1e1e1e
+background-opacity = 0.92
+background-blur = 20
+selection-background = #3f3f3f
+selection-foreground = #cdd6f4
+cursor-color = #f5e0dc
+cursor-text = #1e1e1e
+
+# Font and spacing (carried over from the old dotfiles)
 font-family = Fira Code
 font-size = 16
-theme = rose-pine
-shell-integration = zsh
-background-opacity = 0.9
-background-blur-radius = 20
-
 window-padding-x = 4
 window-padding-y = 4
 window-padding-balance = true
+
+# Drop-down terminal from anywhere with Ctrl+` (macOS asks for Accessibility permission)
+keybind = global:ctrl+backquote=toggle_quick_terminal
+quick-terminal-position = top
