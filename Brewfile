@@ -27,3 +27,9 @@ brew "gh"
 # Languages and databases
 brew "mise"
 brew "pgcli"
+
+# Extras
+cask "raycast"
+brew "lazydocker"
+brew "yazi"
+brew "btop"

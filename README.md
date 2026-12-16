@@ -21,6 +21,7 @@ Existing files are moved to `~/.dotfiles-backup`, not deleted. Use `install.sh -
 | tmux and project switcher | `.config/tmux` |
 | zsh, Starship, atuin | `.config/.zshrc`, `.config/starship.toml`, `.config/atuin` |
 | git (delta), mise, pgcli | `.config/git`, `.config/mise`, `.config/pgcli` |
+| lazygit, lazydocker, yazi, btop, gh-dash | `.config/<name>` |
 | Claude Code status line and notifications | `claude` |
 
 ## Keys worth knowing
@@ -36,6 +37,19 @@ The tmux prefix is `Ctrl-s`.
 | `Ctrl-r` / `Ctrl-t` | Search history / files |
 | `` Ctrl-` `` | Drop-down terminal |
 | `<leader>ac` in nvim | Toggle Claude Code |
+| `<leader>db` / `<leader>tr` in nvim | Breakpoint / run the nearest test |
+
+## Other tools
+
+| Command | What it is |
+|---|---|
+| `lg` | lazygit |
+| `lzd` | lazydocker |
+| `yz` | yazi file manager; you stay in the folder you end up in |
+| `btop` | system monitor |
+| `gh dash` | your pull requests and issues |
+| `pgcli <db>` | Postgres with autocomplete |
+| `z <name>` | jump to a folder |
 
 ## Private settings
 

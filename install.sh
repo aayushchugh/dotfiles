@@ -34,13 +34,22 @@ if [ "${1:-}" != "--links" ]; then
   clone zdharma-continuum/fast-syntax-highlighting "$omz/custom/plugins/fast-syntax-highlighting"
   clone jscutlery/nx-completion "$omz/custom/plugins/nx-completion"
 
+  gh extension install dlvhdr/gh-dash 2>/dev/null || true
+
+  # Theme packages listed in .config/yazi/package.toml
+  YAZI_CONFIG_HOME="$repo/.config/yazi" command ya pkg install >/dev/null 2>&1 || true
+
+  # Faster key repeat (takes effect after logging out and back in)
+  defaults write -g InitialKeyRepeat -int 15
+  defaults write -g KeyRepeat -int 2
+
   tp="$HOME/.local/share/tmux/plugins"
   clone tmux-plugins/tmux-resurrect "$tp/tmux-resurrect"
   clone tmux-plugins/tmux-continuum "$tp/tmux-continuum"
 fi
 
 link .config/.zshrc "$HOME/.zshrc"
-for d in nvim tmux ghostty atuin pgcli mise starship.toml git/config git/ignore; do
+for d in nvim tmux ghostty atuin pgcli mise starship.toml git/config git/ignore lazygit lazydocker yazi btop gh-dash; do
   link ".config/$d" "$HOME/.config/$d"
 done
 link .config/tmux/tmux-sessionizer "$HOME/.local/bin/tmux-sessionizer"

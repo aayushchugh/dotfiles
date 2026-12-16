@@ -5,3 +5,7 @@
 # pgcli writes its log and query history next to its config
 .config/pgcli/*
 !.config/pgcli/config
+
+# yazi downloads these; install.sh runs `ya pkg install`
+.config/yazi/flavors/
+.config/yazi/plugins/

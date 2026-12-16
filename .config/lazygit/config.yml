@@ -1,23 +1,27 @@
 gui:
+  nerdFontsVersion: "3"
   theme:
     activeBorderColor:
-      - "#9ccfd8"
+      - "#cba6f7"
       - bold
     inactiveBorderColor:
-      - "#6e6a86"
+      - "#6c7086"
     optionsTextColor:
-      - "#9ccfd8"
+      - "#89b4fa"
     selectedLineBgColor:
-      - "#26233a"
+      - "#3f3f3f"
     cherryPickedCommitBgColor:
-      - "#403d52"
+      - "#45475a"
     cherryPickedCommitFgColor:
-      - "#9ccfd8"
+      - "#cba6f7"
     unstagedChangesColor:
-      - "#eb6f92"
+      - "#f38ba8"
     defaultFgColor:
-      - "#e0def4"
+      - "#cdd6f4"
     searchingActiveBorderColor:
-      - "#f6c177"
+      - "#f9e2af"
   authorColors:
-    "*": "#c4a7e7"
+    "*": "#b4befe"
+git:
+  pagers:
+    - pager: delta --dark --paging=never --side-by-side=false

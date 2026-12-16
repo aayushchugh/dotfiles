@@ -1,0 +1,27 @@
+prSections:
+  - title: Needs my review
+    filters: is:open review-requested:@me
+  - title: My pull requests
+    filters: is:open author:@me
+  - title: Involved
+    filters: is:open involves:@me -author:@me
+issuesSections:
+  - title: Assigned to me
+    filters: is:open assignee:@me
+  - title: Created by me
+    filters: is:open author:@me
+theme:
+  colors:
+    text:
+      primary: "#cdd6f4"
+      secondary: "#cba6f7"
+      inverted: "#1e1e1e"
+      faint: "#a6adc8"
+      warning: "#f9e2af"
+      success: "#a6e3a1"
+    background:
+      selected: "#3f3f3f"
+    border:
+      primary: "#cba6f7"
+      secondary: "#45475a"
+      faint: "#313244"

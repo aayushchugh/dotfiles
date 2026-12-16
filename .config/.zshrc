@@ -194,6 +194,19 @@ if [[ -t 1 ]]; then
   alias lt='eza --tree --level=2 --icons=auto --group-directories-first'
   alias cat='bat --paging=never'
 fi
+# lazygit and lazydocker look in ~/Library on macOS; point them at the configs here
+export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
+alias lg=lazygit
+alias lzd='CONFIG_DIR="$HOME/.config/lazydocker" lazydocker'
+
+# yz: browse files with yazi, and stay in the folder you end up in
+yz() {
+  local tmp="$(mktemp -t yazi-cwd.XXXXXX)" cwd
+  yazi "$@" --cwd-file="$tmp"
+  cwd="$(command cat -- "$tmp")"
+  [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+  rm -f -- "$tmp"
+}
 # ---- end terminal look and tools ----
 
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
