@@ -1,79 +1,45 @@
 -- Keymaps are automatically loaded on the VeryLazy event
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
--- Add any additional keymaps here
 
-local keymap = vim.keymap
+local map = vim.keymap.set
 local opts = { noremap = true, silent = true }
-local util = require("lazyvim.util")
-local set_keymap = vim.api.nvim_set_keymap
-local snacks = require("snacks")
 
--- Borderless terminal
-vim.keymap.set("n", "<C-/>", function()
-  snacks.terminal(nil, { border = "none" })
-end, { desc = "Term with border" })
+-- Borderless floating terminal
+map("n", "<C-/>", function()
+  Snacks.terminal(nil, { win = { border = "none" } })
+end, { desc = "Terminal (borderless)" })
 
 -- Borderless lazygit
-vim.keymap.set("n", "<leader>gg", function()
-  snacks.terminal({ "lazygit" }, { cwd = util.root(), esc_esc = false, ctrl_hjkl = false, border = "none" })
+map("n", "<leader>gg", function()
+  Snacks.lazygit({ cwd = LazyVim.root.git(), win = { border = "none" } })
 end, { desc = "Lazygit (root dir)" })
 
 -- Split windows
-keymap.set("n", "ss", ":vsplit<Return>", opts)
-keymap.set("n", "sv", ":split<Return>", opts)
+map("n", "ss", ":vsplit<Return>", opts)
+map("n", "sv", ":split<Return>", opts)
 
 -- Tabs
-keymap.set("n", "te", ":tabedit<Return>", opts)
-keymap.set("n", "<tab>", ":tabnext<Return>", opts)
-keymap.set("n", "<s-tab>", ":tabprev<Return>", opts)
+map("n", "te", ":tabedit<Return>", opts)
+map("n", "<tab>", ":tabnext<Return>", opts)
+map("n", "<s-tab>", ":tabprev<Return>", opts)
 
-keymap.del({ "n", "i", "v" }, "<A-j>")
-keymap.del({ "n", "i", "v" }, "<A-k>")
-keymap.del("n", "<C-Left>")
-keymap.del("n", "<C-Down>")
-keymap.del("n", "<C-Up>")
-keymap.del("n", "<C-Right>")
+-- Free up the LazyVim defaults that clash with mini.move and the resize keys below
+for _, lhs in ipairs({ "<A-j>", "<A-k>" }) do
+  pcall(vim.keymap.del, { "n", "i", "v" }, lhs)
+end
+for _, lhs in ipairs({ "<C-Left>", "<C-Down>", "<C-Up>", "<C-Right>" }) do
+  pcall(vim.keymap.del, "n", lhs)
+end
 
-keymap.set("n", "<C-h>", '<Cmd>lua require("tmux").move_left()<CR>', { silent = true })
-keymap.set("n", "<C-j>", '<Cmd>lua require("tmux").move_bottom()<CR>', { silent = true })
-keymap.set("n", "<C-k>", '<Cmd>lua require("tmux").move_top()<CR>', { silent = true })
-keymap.set("n", "<C-l>", '<Cmd>lua require("tmux").move_right()<CR>', { silent = true })
+-- Move between nvim splits and tmux panes with the same keys (tmux.nvim)
+map("n", "<C-h>", function() require("tmux").move_left() end, { silent = true, desc = "Go to left window/pane" })
+map("n", "<C-j>", function() require("tmux").move_bottom() end, { silent = true, desc = "Go to lower window/pane" })
+map("n", "<C-k>", function() require("tmux").move_top() end, { silent = true, desc = "Go to upper window/pane" })
+map("n", "<C-l>", function() require("tmux").move_right() end, { silent = true, desc = "Go to right window/pane" })
 
-keymap.set("n", "<M-h>", '<Cmd>lua require("tmux").resize_left()<CR>', { silent = true })
-keymap.set("n", "<M-j>", '<Cmd>lua require("tmux").resize_bottom()<CR>', { silent = true })
-keymap.set("n", "<M-k>", '<Cmd>lua require("tmux").resize_top()<CR>', { silent = true })
-keymap.set("n", "<M-l>", '<Cmd>lua require("tmux").resize_right()<CR>', { silent = true })
+map("n", "<M-h>", function() require("tmux").resize_left() end, { silent = true, desc = "Resize left" })
+map("n", "<M-j>", function() require("tmux").resize_bottom() end, { silent = true, desc = "Resize down" })
+map("n", "<M-k>", function() require("tmux").resize_top() end, { silent = true, desc = "Resize up" })
+map("n", "<M-l>", function() require("tmux").resize_right() end, { silent = true, desc = "Resize right" })
 
-keymap.set("v", "<leader>y", '"+y', opts)
-
--- package-info keymaps
-set_keymap(
-  "n",
-  "<leader>cpt",
-  "<cmd>lua require('package-info').toggle()<cr>",
-  { silent = true, noremap = true, desc = "Toggle" }
-)
-set_keymap(
-  "n",
-  "<leader>cpd",
-  "<cmd>lua require('package-info').delete()<cr>",
-  { silent = true, noremap = true, desc = "Delete package" }
-)
-set_keymap(
-  "n",
-  "<leader>cpu",
-  "<cmd>lua require('package-info').update()<cr>",
-  { silent = true, noremap = true, desc = "Update package" }
-)
-set_keymap(
-  "n",
-  "<leader>cpi",
-  "<cmd>lua require('package-info').install()<cr>",
-  { silent = true, noremap = true, desc = "Install package" }
-)
-set_keymap(
-  "n",
-  "<leader>cpc",
-  "<cmd>lua require('package-info').change_version()<cr>",
-  { silent = true, noremap = true, desc = "Change package version" }
-)
+map("v", "<leader>y", '"+y', opts)
