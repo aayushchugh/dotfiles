@@ -18,3 +18,6 @@ window-padding-balance = true
 # Drop-down terminal from anywhere with Ctrl+` (macOS asks for Accessibility permission)
 keybind = global:ctrl+backquote=toggle_quick_terminal
 quick-terminal-position = top
+
+# Left Option works as Alt (Alt-C in the shell, Alt-h/j/k/l in nvim); right Option still types special characters
+macos-option-as-alt = left

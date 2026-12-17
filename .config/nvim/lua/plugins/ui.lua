@@ -63,6 +63,13 @@ return {
     opts = {
       picker = {
         sources = {
+          -- Show dotfiles and gitignored files (like .env), but skip build and dependency folders
+          files = {
+            hidden = true,
+            ignored = true,
+            exclude = { ".git", "node_modules", "dist", "build", ".next", ".turbo", "coverage", ".venv", "__pycache__", ".DS_Store" },
+          },
+          grep = { hidden = true },
           explorer = {
             hidden = true,
             layout = { layout = { position = "right" } },

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal cheat sheet</title>
+<meta name="claude:search" content="A keyboard cheat sheet for a terminal setup of Ghostty, tmux, Neovim with LazyVim, lazygit, yazi and Claude Code. It lists the keys for each tool in searchable tables, grouped by task. Dark charcoal page with Catppuccin colours and keycap-style keys, opening with a drawing of the tmux and Neovim layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1e1e1e;--bg2:#262626;--bg3:#333333;--line:#3f3f3f;--ink:#cdd6f4;--dim:#a6adc8;--mute:#7f849c;--mauve:#cba6f7;--blue:#89b4fa;--teal:#94e2d5;--green:#a6e3a1;--peach:#fab387;--pink:#f5c2e7;--red:#f38ba8;--yellow:#f9e2af}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+code,kbd,.mono{font-family:"Fira Code",ui-monospace,Menlo,monospace}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 6px}
+h3{font-size:15px;margin:22px 0 8px;color:var(--mauve);font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.lead{color:var(--dim);font-size:17px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.basics{display:grid;gap:10px;margin-top:18px}
+.basics div{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.basics b{color:var(--ink);font-weight:600}
+.basics span{color:var(--dim)}
+
+/* the drawing */
+.term{background:#161616;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);font:13px/1.5 "Fira Code",ui-monospace,monospace}
+.tbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#202020;border-bottom:1px solid #2c2c2c}
+.dot{width:12px;height:12px;border-radius:50%}
+.tbar .t{margin-left:8px;color:var(--mute);font-size:12px}
+.tmux{display:flex;align-items:center;gap:6px;padding:5px 10px;border-bottom:1px solid #2c2c2c;flex-wrap:wrap}
+.pill{border-radius:999px;padding:0 9px;font-size:12px}
+.sess{background:var(--blue);color:#1e1e1e;font-weight:600}
+.win{color:var(--mute)}
+.win.on{background:var(--bg3);color:var(--mauve);font-weight:600}
+.tmux .r{margin-left:auto;color:var(--teal);font-size:12px}
+.panes{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);min-height:250px}
+.pane{padding:10px 12px;overflow:hidden}
+.pane+.pane{border-left:1px solid var(--mauve)}
+.ln{display:flex;gap:12px;white-space:pre}
+.ln i{font-style:normal;color:#585b70;width:2ch;text-align:right;flex:none}
+.ln.cur i{color:var(--mauve)}
+.k{color:var(--mauve)}.f{color:var(--blue)}.s{color:var(--green)}.c{color:#6c7086;font-style:italic}.ty{color:var(--yellow)}
+.wk{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#1b1b1b;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;font-size:12px}
+.wk b{color:var(--peach);font-weight:500;margin-right:6px}
+.wk span{color:var(--dim)}
+.cl{color:var(--dim);white-space:normal}
+.cl .me{color:var(--ink)}
+.cl .ok{color:var(--green)}
+.status{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px;border-top:1px solid #2c2c2c;font-size:11.5px}
+.status span{background:var(--bg3);border-radius:999px;padding:0 8px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:560px){.notes{grid-template-columns:minmax(0,1fr)}.panes{grid-template-columns:minmax(0,1fr)}.pane+.pane{border-left:0;border-top:1px solid var(--mauve)}}
+.note{font-size:13.5px;color:var(--dim);border-top:2px solid var(--mauve);padding-top:6px}
+.note kbd{font-size:12px}
+
+/* nav + search */
+.bar{position:sticky;top:0;z-index:5;background:rgba(30,30,30,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:14px;align-items:center;padding:10px max(5vw,16px);max-width:none}
+.scroll{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.scroll a{flex:none;color:var(--dim);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:14px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--bg3);color:var(--ink);outline:none}
+#q{flex:0 1 260px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:16px Inter,system-ui,sans-serif;min-height:44px}
+#q:focus-visible{outline:2px solid var(--mauve);outline-offset:1px}
+@media(max-width:700px){.bar .wrap{flex-wrap:wrap}#q{flex:1 1 100%}}
+
+/* sections */
+section.band:nth-of-type(even){background:#232323}
+.head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:6px}
+.how{color:var(--dim);margin:0}
+.how kbd{font-size:13px}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:4px 36px}
+.group{break-inside:avoid}
+.row{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:4px 14px;padding:7px 0;border-bottom:1px solid #2e2e2e;align-items:baseline}
+.row .d{color:var(--ink)}
+.row .d em{font-style:normal;color:var(--red)}
+.row .d small{color:var(--mute);font-size:13.5px}
+.keys{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+kbd{display:inline-block;background:var(--bg3);color:var(--peach);border:1px solid #4a4a4a;border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:13.5px;line-height:1.6;white-space:nowrap}
+.or{color:var(--mute);font-size:13px}
+.empty{color:var(--mute);display:none;padding:30px 0}
+.hide{display:none}
+footer{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Your terminal, key by key</h1>
+      <p class="lead">Every key here comes from your own configs: Ghostty, tmux, Neovim (LazyVim), lazygit, yazi and Claude Code. Search for a task, or jump to a tool.</p>
+      <div class="basics">
+        <div><kbd>Space</kbd><span>is the <b>leader</b> in nvim. Press it and wait: a menu lists every key.</span></div>
+        <div><kbd>Ctrl-s</kbd><span>is the <b>tmux prefix</b>. Press it, let go, then press the next key.</span></div>
+        <div><kbd>?</kbd><span>shows all keys in <b>lazygit</b>, lazydocker and gh dash; <kbd>~</kbd> in yazi.</span></div>
+      </div>
+    </div>
+
+    <figure class="term" aria-label="Drawing of Ghostty running tmux, with Neovim on the left and Claude Code on the right">
+      <div class="tbar">
+        <span class="dot" style="background:#f38ba8"></span><span class="dot" style="background:#f9e2af"></span><span class="dot" style="background:#a6e3a1"></span>
+        <span class="t">Ghostty</span>
+      </div>
+      <div class="tmux">
+        <span class="pill sess">avenue-server</span>
+        <span class="pill win on">1 nvim</span><span class="pill win">2 claude</span><span class="pill win">3 shell</span>
+        <span class="r">avenue-server | 09:41 PM</span>
+      </div>
+      <div class="panes">
+        <div class="pane">
+          <div class="ln"><i>12</i><span><span class="k">export async function</span> <span class="f">listPayouts</span>(</span></div>
+          <div class="ln"><i>13</i><span>  orgId: <span class="ty">string</span>,</span></div>
+          <div class="ln cur"><i>14</i><span>) {</span></div>
+          <div class="ln"><i>15</i><span>  <span class="c">// newest first</span></span></div>
+          <div class="ln"><i>16</i><span>  <span class="k">return</span> db.payouts.<span class="f">find</span>(<span class="s">"desc"</span>)</span></div>
+          <div class="wk">
+            <div><b>f</b><span>find</span></div><div><b>g</b><span>git</span></div>
+            <div><b>c</b><span>code</span></div><div><b>a</b><span>Claude</span></div>
+            <div><b>d</b><span>debug</span></div><div><b>t</b><span>test</span></div>
+          </div>
+        </div>
+        <div class="pane cl">
+          <div class="me">&gt; add a test for listPayouts</div>
+          <div style="margin-top:6px">Reading payouts.ts…</div>
+          <div class="ok">✓ Wrote payouts.test.ts</div>
+        </div>
+      </div>
+      <div class="status"><span style="color:#cba6f7">ayushchugh</span><span style="color:#89b4fa">avenue-server</span><span style="color:#94e2d5">main</span><span style="color:#fab387">Opus 5.5</span><span style="color:#a6e3a1">18% context</span></div>
+    </figure>
+  </div>
+  <div class="wrap notes">
+    <div class="note"><kbd>Ctrl-f</kbd> picks a project and opens these three windows.</div>
+    <div class="note"><kbd>Ctrl-h</kbd> <kbd>Ctrl-l</kbd> move between nvim and the Claude pane.</div>
+    <div class="note"><kbd>Space</kbd> in nvim opens the menu at the bottom of the left pane.</div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Sections">
+  <div class="wrap">
+    <div class="scroll" id="nav"></div>
+    <input id="q" type="search" placeholder="Search: split, commit, rename…" aria-label="Search the keys" autocomplete="off">
+  </div>
+</nav>
+
+<main id="main"></main>
+<p class="empty band" id="none">Nothing matches that. Try one word, like “split” or “stash”.</p>
+
+<footer class="band"><div class="wrap">
+  <p>Configs live in <code>~/dotfiles</code>. In nvim, <kbd>Space</kbd> <kbd>s</kbd> <kbd>k</kbd> searches every key; in tmux, <kbd>Ctrl-s</kbd> <kbd>?</kbd> lists them all.</p>
+</div></footer>
+
+<script>
+{
+const S = [
+{ id:"start", t:"Shell and Ghostty", how:"Works in any Ghostty tab. Alt is the left Option key.", g:[
+  ["Open things", [
+    ["Ctrl-`","Drop-down terminal from any app"],
+    ["Ctrl-f","Pick a project: opens nvim, Claude Code and a shell in tmux"],
+    ["Cmd-t","New Ghostty tab"],
+    ["Cmd-Shift-,","Reload the Ghostty config"]]],
+  ["Find and jump", [
+    ["Ctrl-r","Search history (atuin). Enter puts it on the prompt, Enter again runs it"],
+    ["Ctrl-t","Find a file and paste its path"],
+    ["Alt-c","Find a folder and go into it"],
+    ["z name","Jump to a folder you have visited"],
+    ["zi","Pick a visited folder from a list"]]],
+  ["Shortcuts", [
+    ["ll / la","List files with git status (la includes hidden)"],
+    ["lt","Folder tree, two levels deep"],
+    ["cat file","Show a file with colours and line numbers"],
+    ["lg","lazygit"],
+    ["lzd","lazydocker"],
+    ["yz","yazi file manager; you stay where you finish"],
+    ["btop","System monitor"],
+    ["gh dash","Your pull requests and issues"],
+    ["pgcli avenue","Postgres with autocomplete. \\dt tables, \\d name, \\q quit"],
+    ["mise use node@20","Pin a Node version in this project"]]]
+]},
+{ id:"tmux", t:"tmux", how:"Prefix is Ctrl-s: press it, release, then the key. Ctrl-h/j/k/l need no prefix.", g:[
+  ["Sessions", [
+    ["tmux new -s name","Start a named session"],
+    ["tmux a","Reattach to your last session"],
+    ["prefix d","Detach; everything keeps running"],
+    ["prefix f","Project picker in a popup"],
+    ["prefix s","Switch session from a list"],
+    ["prefix $","Rename the session"],
+    ["prefix Ctrl-e","Save sessions now (also every 15 minutes)"],
+    ["prefix Ctrl-r","Restore saved sessions"]]],
+  ["Panes", [
+    ["prefix |","Split side by side"],
+    ["prefix -","Split stacked"],
+    ["Ctrl-h / Ctrl-j / Ctrl-k / Ctrl-l","Move between panes and nvim splits"],
+    ["prefix z","Zoom a pane to full size, again to restore"],
+    ["prefix x","Close the pane"],
+    ["prefix Space","Cycle pane layouts"]]],
+  ["Windows", [
+    ["prefix c","New window in the same folder"],
+    ["prefix 1 … 9","Go to window number"],
+    ["prefix n / prefix p","Next or previous window"],
+    ["prefix ,","Rename the window"],
+    ["prefix w","Pick any window from a tree"]]],
+  ["Copy and misc", [
+    ["prefix [","Scroll and copy mode: Space starts, Enter copies, q quits"],
+    ["mouse drag","Select and copy; scroll wheel scrolls history"],
+    ["prefix Ctrl-s","Send Ctrl-s through (saves in nvim)"],
+    ["prefix Ctrl-l","Clear the screen"],
+    ["prefix r","Reload tmux.conf"],
+    ["prefix ?","List every tmux key"]]]
+]},
+{ id:"vim", t:"Vim basics", how:"The core language, the same in every Vim. Esc always gets you back to normal mode.", g:[
+  ["Modes", [
+    ["i / a","Insert before or after the cursor"],
+    ["I / A","Insert at the start or end of the line"],
+    ["o / O","New line below or above"],
+    ["v / V / Ctrl-v","Select characters, lines or a block"],
+    ["Esc","Back to normal mode; also clears search highlight"]]],
+  ["Move", [
+    ["h j k l","Left, down, up, right"],
+    ["w / b / e","Next word, back a word, end of word"],
+    ["0 / ^ / $","Line start, first character, line end"],
+    ["gg / G / 42G","Top, bottom, line 42"],
+    ["{ / }","Previous or next blank line"],
+    ["%","Jump to the matching bracket"],
+    ["Ctrl-d / Ctrl-u","Half a page down or up"],
+    ["zz","Centre the screen on the cursor"],
+    ["f x / t x","Jump to, or just before, the next x on the line; ; repeats"],
+    ["s","Flash: type two letters, then the label that appears"]]],
+  ["Edit", [
+    ["x","Delete a character"],
+    ["dd / yy / p","Delete, copy, paste a line (y copies to the Mac clipboard)"],
+    ["u / Ctrl-r","Undo, redo"],
+    [".","Repeat the last change"],
+    ["ciw","Change the word under the cursor"],
+    ["ci\" / di( / yi{","Change, delete, copy inside quotes or brackets"],
+    ["dap / cit","Delete a paragraph, change inside an HTML tag"],
+    [">> / <<","Indent or outdent the line"],
+    ["gcc","Comment or uncomment the line (gc in a selection)"],
+    ["r x","Replace one character with x"]]],
+  ["Search, commands, macros", [
+    ["/text","Search; n and N for next and previous"],
+    ["*","Search for the word under the cursor"],
+    [":%s/old/new/g","Replace everywhere in the file (add c to confirm each)"],
+    [":w / :q / :wq","Save, quit, save and quit; :q! quits without saving"],
+    ["Ctrl-s","Save (under tmux press it twice)"],
+    ["qa … q","Record a macro into a; @a plays it, @@ repeats"],
+    ["ma / 'a","Set a mark, jump back to it"],
+    [":VimBeGood","Practice game for motions"]]]
+]},
+{ id:"nvim", t:"Neovim keys", how:"LazyVim plus your own keys. Space means the leader key.", g:[
+  ["Find", [
+    ["Space Space","Find files"],
+    ["Space /","Search text in the project"],
+    ["Space ,","Open buffers"],
+    ["Space f r","Recent files"],
+    ["Space e","File explorer (on the right)"],
+    ["Space s r","Search and replace across files"],
+    ["Space s s","Symbols in this file"],
+    ["Space s R","Reopen the last search"],
+    ["Space s k","Search every keymap"]]],
+  ["Windows, buffers, tabs", [
+    ["ss / sv","Split right, split below (also Space | and Space -)"],
+    ["Ctrl-h / Ctrl-j / Ctrl-k / Ctrl-l","Move between splits and tmux panes"],
+    ["Alt-h / Alt-j / Alt-k / Alt-l","Resize the split"],
+    ["H / L","Previous or next buffer"],
+    ["Space b d","Close this buffer; Space b o closes the others"],
+    ["te","New tab"],
+    ["Tab / Shift-Tab","Next or previous tab"],
+    ["Space w m","Zoom the split"],
+    ["Space H","Pin file to Harpoon; Space h lists, Space 1 … 9 jumps"]]],
+  ["Code", [
+    ["gd / gr","Go to definition, list references"],
+    ["gI / gy","Go to implementation, type definition"],
+    ["K","Docs for the word under the cursor"],
+    ["Space c a","Code action (quick fixes)"],
+    ["Space c r","Rename everywhere"],
+    ["Space c f","Format the file"],
+    ["Space c o","Organize imports; Space c M adds missing ones (TypeScript)"],
+    ["]d / [d","Next or previous problem; ]e and [e for errors only"],
+    ["Space c d","Explain the problem on this line"],
+    ["Space x x","All problems in a list"],
+    ["Space u h","Inlay hints on or off"],
+    ["Enter / Tab","Accept completion; arrows move, Shift-Tab closes"]]],
+  ["Git", [
+    ["Space g g","lazygit, full screen"],
+    ["]h / [h","Next or previous change"],
+    ["Space g h p","Preview the change"],
+    ["Space g h s","Stage it; Space g h r resets it"],
+    ["Space g b","Who last changed this line"],
+    ["Space g f","History of this file"],
+    ["Space g B","Open the line on GitHub"]]],
+  ["Claude Code", [
+    ["Space a c","Open or close Claude beside the code"],
+    ["Space a f","Jump into the Claude pane"],
+    ["Space a s","Send the selection to Claude (in visual mode)"],
+    ["Space a b","Add this file to the conversation"],
+    ["Space a a / Space a d","Accept or reject Claude's proposed change"],
+    ["Space a r","Resume an earlier conversation"]]],
+  ["Debug and test", [
+    ["Space d b","Toggle a breakpoint"],
+    ["Space d c","Start or continue debugging"],
+    ["Space d O / Space d i / Space d o","Step over, into, out"],
+    ["Space d u","Debugger panels"],
+    ["Space d t","Stop debugging"],
+    ["Space t r","Run the nearest test"],
+    ["Space t t","Run every test in the file"],
+    ["Space t d","Debug the nearest test"],
+    ["Space t s","Test summary; Space t o shows output"]]],
+  ["More", [
+    ["Ctrl-n","Multiple cursors: select the next match"],
+    ["Space c p t","Show package.json versions; Space c p u updates one"],
+    ["Space D","Database browser"],
+    ["Ctrl-/","Floating terminal"],
+    ["Space u C","Try colour schemes"],
+    ["Space l","Plugin manager; Space c m for Mason"],
+    ["Space q l","Restore the last session"],
+    ["Space q q","Quit everything"]]]
+]},
+{ id:"lazygit", t:"lazygit", how:"lg in the shell, or Space g g in nvim. Panels: 1 status, 2 files, 3 branches, 4 commits, 5 stash.", g:[
+  ["Everywhere", [
+    ["1 … 5","Jump to a panel"],
+    ["[ / ]","Switch tabs inside a panel"],
+    ["/","Search the list"],
+    ["z / Z","Undo, redo"],
+    ["?","All keys for this panel"],
+    ["Esc / q","Back, quit"]]],
+  ["Files", [
+    ["Space","Stage or unstage the file"],
+    ["a","Stage everything"],
+    ["Enter","Open the file to stage single lines"],
+    ["c","Commit"],
+    ["A","Amend the last commit"],
+    ["d","Discard changes <em>(can't be undone)</em>"],
+    ["s","Stash everything"],
+    ["e","Edit the file in nvim"]]],
+  ["Sync", [
+    ["p","Pull"],
+    ["P","Push"],
+    ["f","Fetch (files panel)"]]],
+  ["Branches", [
+    ["Space","Check out"],
+    ["n","New branch"],
+    ["M","Merge into the current branch"],
+    ["r","Rebase the current branch onto this one"],
+    ["R","Rename"],
+    ["o","Open a pull request"],
+    ["d","Delete"]]],
+  ["Commits", [
+    ["r","Reword the message"],
+    ["s / f","Squash or fixup into the commit below"],
+    ["Ctrl-j / Ctrl-k","Move the commit down or up"],
+    ["C then V","Copy commits, then paste them (cherry-pick)"],
+    ["t","Revert"],
+    ["g","Reset to this commit"],
+    ["i","Start an interactive rebase"]]],
+  ["Stash", [
+    ["Space","Apply"],
+    ["g","Pop (apply and remove)"],
+    ["d","Drop"]]]
+]},
+{ id:"yazi", t:"yazi", how:"yz in the shell. Quit with q and the shell moves to the folder you were in.", g:[
+  ["Move", [
+    ["j / k","Down, up"],
+    ["h / l","Parent folder, open folder"],
+    ["Enter","Open the file"],
+    ["z","Jump with fzf"],
+    ["Z","Jump to a visited folder"],
+    ["s / S","Find by name, by content"],
+    [".","Show or hide hidden files"]]],
+  ["Files", [
+    ["Space","Select"],
+    ["y / x / p","Copy, cut, paste"],
+    ["a","New file; end with / for a folder"],
+    ["r","Rename"],
+    ["d","Move to the Trash"],
+    ["D","Delete permanently <em>(no undo)</em>"],
+    ["c c","Copy the path"]]],
+  ["Exit", [
+    ["q","Quit and stay in this folder"],
+    ["Q","Quit without changing folder"],
+    ["~","All keys"]]]
+]},
+{ id:"claude", t:"Claude Code", how:"Opens in the second tmux window of every project. You also get a Mac alert when it finishes or needs you.", g:[
+  ["Start", [
+    ["claude","New conversation here"],
+    ["claude -c","Continue the last conversation"],
+    ["claude -r","Pick an older conversation"]]],
+  ["While working", [
+    ["Shift-Tab","Switch mode: normal, accept edits, plan"],
+    ["Esc","Stop Claude"],
+    ["Esc Esc","Go back to an earlier message"],
+    ["Ctrl-g","Write the prompt in nvim"],
+    ["@file","Point Claude at a file"],
+    ["!command","Run a shell command yourself"]]],
+  ["Commands", [
+    ["/compact","Shrink the conversation when context gets high"],
+    ["/clear","Start fresh"],
+    ["/model","Change model"],
+    ["/statusline","Change the bottom status line"]]],
+  ["Status line", [
+    ["0-49%","Green: context is fine"],
+    ["50-79%","Yellow: consider /compact"],
+    ["80%+","Red: run /compact or /clear"]]]
+]},
+{ id:"more", t:"Other tools", how:"Each one shows its full key list with ?.", g:[
+  ["lazydocker (lzd)", [
+    ["[ / ]","Switch between logs, stats and config"],
+    ["r / s","Restart, stop the container"],
+    ["E","Open a shell inside it"],
+    ["m","View logs"],
+    ["d","Remove <em>(asks first)</em>"]]],
+  ["btop", [
+    ["h j k l","Move around"],
+    ["f","Filter processes"],
+    ["Esc","Menu and options"],
+    ["q","Quit"]]],
+  ["git diff (delta)", [
+    ["git diff","Side by side, with line numbers"],
+    ["n / N","Next or previous file in the diff"]]],
+  ["gh dash", [
+    ["j / k","Move through pull requests"],
+    ["?","Every key"],
+    ["q","Quit"]]]
+]}
+];
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const keep = s => s.replace(/&lt;em&gt;/g,"<em>").replace(/&lt;\/em&gt;/g,"</em>");
+const keys = k => esc(k).split(" / ").map(alt => alt.split(" ").map(t => t==="then"||t==="…" ? `<span class="or">${t}</span>` : `<kbd>${t}</kbd>`).join(" ")).join(' <span class="or">or</span> ');
+
+document.getElementById("nav").innerHTML = S.map(s => `<a href="#${s.id}">${esc(s.t)}</a>`).join("");
+document.getElementById("main").innerHTML = S.map(s => `
+<section class="band" id="${s.id}"><div class="wrap">
+  <div class="head"><h2>${esc(s.t)}</h2><p class="how">${esc(s.how)}</p></div>
+  <div class="groups">${s.g.map(([h, rows]) => `
+    <div class="group"><h3>${esc(h)}</h3>${rows.map(([k, d]) => `
+      <div class="row"><div class="keys">${keys(k)}</div><div class="d">${keep(esc(d))}</div></div>`).join("")}
+    </div>`).join("")}
+  </div>
+</div></section>`).join("");
+
+const q = document.getElementById("q"), none = document.getElementById("none");
+const filter = () => {
+  const v = q.value.trim().toLowerCase();
+  let any = false;
+  document.querySelectorAll("section.band").forEach(sec => {
+    let secHit = false;
+    sec.querySelectorAll(".group").forEach(g => {
+      let gHit = false;
+      const title = g.querySelector("h3").textContent.toLowerCase();
+      g.querySelectorAll(".row").forEach(r => {
+        const hit = !v || r.textContent.toLowerCase().includes(v) || title.includes(v) || sec.querySelector("h2").textContent.toLowerCase().includes(v);
+        r.classList.toggle("hide", !hit); gHit = gHit || hit;
+      });
+      g.classList.toggle("hide", !gHit); secHit = secHit || gHit;
+    });
+    sec.classList.toggle("hide", !secHit); any = any || secHit;
+  });
+  none.style.display = any ? "none" : "block";
+};
+q.addEventListener("input", filter);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
